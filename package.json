@@ -1,0 +1,41 @@
+{
+  "name": "plant_api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "stop": "pm2 delete ecosystem.config.js",
+    "serve": "yarn stop; pm2 start ecosystem.config.js",
+    "sync": "yarn build && yarn serve",
+    "start": "nodemon",
+    "test": "jest",
+    "lint": "eslint --ignore-path .eslintignore --ext .ts src/",
+    "lint:fix": "yarn lint --fix",
+    "prettier:fix": "prettier --write '**/*.ts'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "inversify": "^7.10.4",
+    "inversify-express-utils": "^6.5.0",
+    "mongoose": "^8.19.2",
+    "reflect-metadata": "^0.2.2",
+    "winston": "^3.18.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.5",
+    "@types/mongoose": "^5.11.97",
+    "@types/node": "^24.9.2",
+    "@types/winston": "^2.4.4",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
