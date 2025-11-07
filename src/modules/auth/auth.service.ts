@@ -1,17 +1,16 @@
 import { injectable } from "inversify";
 import { User } from "./user.model";
 import { JWT_SECRET } from "../../config/env";
-import { RegisterDto } from "./register.dto";
 import { UserDto } from "./authResponse.dto";
 import jwt from "jsonwebtoken";
 import { logger } from "../../config/logger";
-import { LoginDto } from "./login.dto";
+import { CreateUserDto, LoginUserDto } from "./user.dto";
 
 @injectable()
 export class AuthService {
   private jwtSecret = JWT_SECRET;
 
-  async register(data: RegisterDto): Promise<UserDto> {
+  async register(data: CreateUserDto): Promise<UserDto> {
     const existing = await User.findOne({ email: data.email });
 
     if (existing) throw new Error("Email already in use");
@@ -41,7 +40,7 @@ export class AuthService {
     };
   }
 
-  async login(data: LoginDto): Promise<UserDto> {
+  async login(data: LoginUserDto): Promise<UserDto> {
     const user = await User.findOne({ email: data.email });
 
     if (!user) throw new Error("Invalid credentials");

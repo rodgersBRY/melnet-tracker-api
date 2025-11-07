@@ -2,9 +2,7 @@ import { inject } from "inversify";
 import {
   BaseHttpController,
   controller,
-  httpGet,
   httpPost,
-  requestBody,
 } from "inversify-express-utils";
 import { AuthService } from "../auth.service";
 import { asyncHandler } from "../../../shared/middleware/asyncHandler";
