@@ -17,3 +17,5 @@ export const MORGAN_BODY_MAX_BODY_LENGTH = process.env[
 ] as string;
 
 export const EXPRESS_BODY_LIMIT = process.env["EXPRESS_BODY_LIMIT"] as string;
+
+export const JWT_SECRET = process.env["JWT_SECRET"] as string;
