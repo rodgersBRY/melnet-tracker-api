@@ -64,6 +64,10 @@ export interface TradeResponseDto {
   description: string;
   date: string;
   chapter_id: string;
+  status?: string;
+  mpesa_reference?: string;
+  mpesa_receipt?: string;
+  payment_date?: string;
   created_at: string;
   updated_at: string;
   seller?: {

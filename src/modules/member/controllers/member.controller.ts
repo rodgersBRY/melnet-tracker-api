@@ -247,4 +247,65 @@ export class MemberController extends BaseHttpController {
       throw new ValidationError(error.message);
     }
   }
+
+  @httpGet("/chapters/:chapterId/members", authenticate)
+  async getChapterMembers() {
+    const {
+      response,
+      request: {
+        params: { chapterId },
+      },
+    } = this.httpContext;
+
+    try {
+      const members = await this.memberService.getChapterMembers(chapterId);
+
+      response.json({
+        success: true,
+        data: members,
+      });
+    } catch (error: any) {
+      throw new ValidationError(error.message);
+    }
+  }
+
+  @httpPut(
+    "/trades/:tradeId/status",
+    authenticate,
+    validate([
+      {
+        field: "status",
+        required: true,
+        type: "string",
+        custom: (value) =>
+          ["pending", "invoiced", "paid", "failed", "cancelled"].includes(value) ||
+          "status must be one of: pending, invoiced, paid, failed, cancelled",
+      },
+      { field: "mpesaReference", required: false, type: "string" },
+    ])
+  )
+  async updateTradeStatus() {
+    const {
+      response,
+      request: {
+        params: { tradeId },
+        body: { status, mpesaReference },
+      },
+    } = this.httpContext;
+
+    try {
+      const trade = await this.memberService.updateTradeStatus(
+        tradeId,
+        status,
+        mpesaReference
+      );
+
+      response.json({
+        success: true,
+        data: trade,
+      });
+    } catch (error: any) {
+      throw new ValidationError(error.message);
+    }
+  }
 }

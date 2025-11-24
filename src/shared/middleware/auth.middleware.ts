@@ -10,6 +10,8 @@ declare global {
       user?: {
         id: string;
         email: string;
+        role?: string;
+        chapter_id?: string;
       };
     }
   }
@@ -47,6 +49,8 @@ export const authenticate = async (
     req.user = {
       id: decoded.id,
       email: decoded.email,
+      role: user.role?.toString(),
+      chapter_id: user.chapter_id?.toString(),
     };
 
     next();

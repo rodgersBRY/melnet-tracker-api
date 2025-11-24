@@ -27,13 +27,15 @@
     "inversify": "^6.2.2",
     "inversify-express-utils": "^6.5.0",
     "jsonwebtoken": "^9.0.2",
+    "jspdf": "^3.0.4",
     "lodash": "^4.17.21",
     "mongoose": "^8.19.2",
     "morgan": "^1.10.1",
     "morgan-body": "^2.6.9",
     "prettyjson": "^1.2.5",
     "reflect-metadata": "^0.2.2",
-    "winston": "^3.18.3"
+    "winston": "^3.18.3",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",

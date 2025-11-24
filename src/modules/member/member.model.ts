@@ -69,6 +69,11 @@ export interface ITrade extends Document {
   description: string;
   date: Date;
   chapter_id: Types.ObjectId;
+  status?: string;
+  mpesa_reference?: string;
+  mpesa_receipt?: string;
+  payment_date?: Date;
+  payment_error?: string;
   created_at: Date;
   updated_at: Date;
 }
@@ -113,6 +118,28 @@ const tradeSchema = new Schema<ITrade>(
       type: Schema.Types.ObjectId,
       ref: "Chapter",
       required: true,
+    },
+    status: {
+      type: String,
+      required: false,
+      enum: ["pending", "invoiced", "paid", "failed", "cancelled"],
+      default: "pending",
+    },
+    mpesa_reference: {
+      type: String,
+      required: false,
+    },
+    mpesa_receipt: {
+      type: String,
+      required: false,
+    },
+    payment_date: {
+      type: Date,
+      required: false,
+    },
+    payment_error: {
+      type: String,
+      required: false,
     },
   },
   {

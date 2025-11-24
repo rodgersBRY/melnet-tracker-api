@@ -241,6 +241,8 @@ export class MemberService {
         chapter_id: trade.chapter_id.toString(),
         created_at: trade.created_at.toISOString(),
         updated_at: trade.updated_at.toISOString(),
+        status: trade.status || "completed",
+        mpesa_reference: trade.mpesa_reference,
         seller: (trade.seller_id as any)?.name
           ? {
               name: (trade.seller_id as any).name,
@@ -257,6 +259,84 @@ export class MemberService {
     } catch (error) {
       logger.error("get-user-trades-error %o", error);
       throw new Error("Failed to retrieve trades");
+    }
+  }
+
+  async getChapterMembers(chapterId: string): Promise<{ id: string; name: string; email: string; business_name: string; }[]> {
+    try {
+      const members = await User.find({
+        chapter_id: new Types.ObjectId(chapterId),
+        is_active: true,
+      })
+        .select("name email business_name")
+        .lean();
+
+      return members.map((member) => ({
+        id: (member._id as Types.ObjectId).toString(),
+        name: member.name || "",
+        email: member.email || "",
+        business_name: member.business_name || "",
+      }));
+    } catch (error) {
+      logger.error("get-chapter-members-error %o", error);
+      throw new Error("Failed to get chapter members");
+    }
+  }
+
+  async updateTradeStatus(
+    tradeId: string,
+    status: string,
+    mpesaReference?: string
+  ): Promise<TradeResponseDto> {
+    try {
+      const updateData: any = {
+        status,
+        updated_at: new Date(),
+      };
+
+      if (mpesaReference) {
+        updateData.mpesa_reference = mpesaReference;
+      }
+
+      const trade = await Trade.findByIdAndUpdate(tradeId, updateData, { new: true })
+        .populate("seller_id", "name business_name")
+        .populate("buyer_id", "name business_name")
+        .lean();
+
+      if (!trade) {
+        throw new Error("Trade not found");
+      }
+
+      return {
+        id: (trade._id as Types.ObjectId).toString(),
+        seller_id: (trade.seller_id as any)?._id?.toString() || "",
+        buyer_id: (trade.buyer_id as any)?._id?.toString() || "",
+        seller_business: trade.seller_business,
+        buyer_business: trade.buyer_business,
+        amount: trade.amount,
+        description: trade.description,
+        date: trade.date.toISOString(),
+        chapter_id: trade.chapter_id.toString(),
+        created_at: trade.created_at?.toISOString() || "",
+        updated_at: trade.updated_at?.toISOString() || "",
+        status: trade.status || "completed",
+        mpesa_reference: trade.mpesa_reference,
+        seller: (trade.seller_id as any)?.name
+          ? {
+              name: (trade.seller_id as any).name,
+              business_name: (trade.seller_id as any).business_name,
+            }
+          : undefined,
+        buyer: (trade.buyer_id as any)?.name
+          ? {
+              name: (trade.buyer_id as any).name,
+              business_name: (trade.buyer_id as any).business_name,
+            }
+          : undefined,
+      };
+    } catch (error) {
+      logger.error("update-trade-status-error %o", error);
+      throw new Error("Failed to update trade status");
     }
   }
 
