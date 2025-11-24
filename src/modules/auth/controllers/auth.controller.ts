@@ -3,10 +3,12 @@ import {
   BaseHttpController,
   controller,
   httpPost,
+  httpGet,
 } from "inversify-express-utils";
 import { AuthService } from "../auth.service";
 import { asyncHandler } from "../../../shared/middleware/asyncHandler";
 import { validate } from "../../../shared/middleware/validation";
+import { authenticate } from "../../../shared/middleware/auth.middleware";
 import {
   ConflictError,
   UnauthorizedError,
@@ -29,6 +31,13 @@ export class AuthController extends BaseHttpController {
       },
       { field: "email", required: true, type: "email" },
       {
+        field: "phone",
+        required: false,
+        type: "string",
+        minLength: 10,
+        maxLength: 12,
+      },
+      {
         field: "password",
         required: true,
         type: "string",
@@ -41,7 +50,7 @@ export class AuthController extends BaseHttpController {
     const {
       response,
       request: {
-        body: { name, email, password },
+        body: { name, email, password, phone },
       },
     } = this.httpContext;
 
@@ -49,6 +58,7 @@ export class AuthController extends BaseHttpController {
       const user = await this.authService.register({
         name,
         email,
+        phone,
         password,
       });
 
@@ -96,5 +106,49 @@ export class AuthController extends BaseHttpController {
       }
       throw error;
     }
+  }
+
+  @httpGet("/profile", authenticate)
+  async getProfile() {
+    const { response, request } = this.httpContext;
+
+    try {
+      const userId = request.user!.id;
+      const profile = await this.authService.getProfile(userId);
+
+      response.json({
+        success: true,
+        data: profile,
+      });
+    } catch (error: any) {
+      throw error;
+    }
+  }
+
+  @httpPost("/refresh", authenticate)
+  async refreshToken() {
+    const { response, request } = this.httpContext;
+
+    try {
+      const userId = request.user!.id;
+      const result = await this.authService.refreshToken(userId);
+
+      response.json({
+        success: true,
+        data: result,
+      });
+    } catch (error: any) {
+      throw new UnauthorizedError("Unable to refresh token");
+    }
+  }
+
+  @httpPost("/logout")
+  async logout() {
+    const { response } = this.httpContext;
+
+    response.json({
+      success: true,
+      message: "Logged out successfully",
+    });
   }
 }

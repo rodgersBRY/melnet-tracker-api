@@ -19,3 +19,8 @@ export const MORGAN_BODY_MAX_BODY_LENGTH = process.env[
 export const EXPRESS_BODY_LIMIT = process.env["EXPRESS_BODY_LIMIT"] as string;
 
 export const JWT_SECRET = process.env["JWT_SECRET"] as string;
+
+export const CREATE_ADMIN = process.env["CREATE_ADMIN"] as string;
+export const ADMIN_NAME = process.env["ADMIN_NAME"] as string;
+export const ADMIN_EMAIL = process.env["ADMIN_EMAIL"] as string;
+export const ADMIN_PASSWORD = process.env["ADMIN_PASSWORD"] as string;

@@ -10,6 +10,7 @@ import { getContainer } from "./config/inversify";
 import http from "http";
 import { render } from "prettyjson";
 import { AddressInfo } from "net";
+import { SystemService } from "./system.service";
 
 process.on("uncaughtException", (error: Error) => {
   logger.error("uncaughtException %o", error);
@@ -29,6 +30,7 @@ process.on(
 
 async function serve(): Promise<void> {
   logger.info("app-init");
+
   await initDb();
 
   const container = getContainer();
@@ -61,6 +63,8 @@ async function serve(): Promise<void> {
       "server-started http://localhost:%o",
       (httpServer.address() as AddressInfo).port
     );
+
+    await container.get(SystemService).init();
   });
 }
 

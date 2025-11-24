@@ -20,6 +20,7 @@ export interface IProfile extends Document {
   password: string;
   created_at: Date;
   updated_at: Date;
+  comparePassword(candidate: string): Promise<boolean>;
 }
 
 const profileSchema = new Schema<IProfile>(

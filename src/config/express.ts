@@ -32,6 +32,7 @@ export function expressConfig(app: Application): void {
     stream: {
       write: (message: string) => {
         logger.debug(message.trim());
+        return true;
       },
     },
   });
